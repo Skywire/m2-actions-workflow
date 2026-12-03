@@ -1,0 +1,38 @@
+[
+  {
+    "name": "skywire/deployer-recipes",
+    "version": "1.5.4",
+    "repo": "Skywire/deployer-recipes",
+    "revision": "21ac4d2510a2dc434bbc447fc4f613c7ee20ab61"
+  },
+  {
+    "name": "skywire/m2-actions-workflow",
+    "version": "1.5.0",
+    "repo": "Skywire/m2-actions-workflow",
+    "revision": "002475cf07228ef24a8a80c3984cb0e18fc76bfb"
+  },
+  {
+    "name": "skywire/m2-actions-workflow",
+    "version": "2.1.1",
+    "repo": "Skywire/m2-actions-workflow",
+    "revision": "95ab7ac9d612ecaec9b29a98a74a6d424be1f3a9"
+  },
+  {
+    "name": "skywire/testframework",
+    "version": "2.4.0",
+    "repo": "Skywire/m2-test-framework",
+    "revision": "486b328b11a7b88738fe479ffa97a1503b491eed"
+  },
+  {
+    "name": "skywire/file-copy-plugin",
+    "version": "1.2.2",
+    "repo": "Skywire/composer-plugin-file-copy",
+    "revision": "2d96c007921096f5008be5ed026435ec14a341cd"
+  },
+  {
+    "name": "skywire/composer-copy-file",
+    "version": "0.4.0",
+    "repo": "Skywire/CopyFile",
+    "revision": "2753a49c53b0e2bb625af87149822bd81d220c50"
+  }
+]

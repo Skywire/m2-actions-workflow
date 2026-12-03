@@ -45,6 +45,11 @@ jobs:
                   restore-keys: ${{ runner.os }}-composer-
 
             - name: Composer Install
+              env:
+                  COMPOSER_AUTH: >-
+                      {"http-basic":{
+                          "skywire-magento-ci-composer.skywire-s-account.workers.dev":{"username":"token","password": ${{ toJSON(secrets.SATIS_READ_TOKEN) }}}
+                      }}
 #              run: composer install --no-progress --prefer-dist --optimize-autoloader --ignore-platform-reqs
               run: COMPOSER=composer-ci.json composer install --no-progress --prefer-dist --optimize-autoloader --ignore-platform-reqs
 
