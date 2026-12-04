@@ -4,14 +4,28 @@ on:
     release:
         types:
             - published
-        branches:
-            - main
+
+permissions:
+    contents: read
 
 jobs:
     production_deploy:
+        if: github.repository != 'Skywire/m2-actions-workflow' && !github.event.release.prerelease
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v1
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - name: Verify release commit is on the production branch
+              env:
+                  PRODUCTION_BRANCH: ${{ vars.PRODUCTION_BRANCH || 'main' }}
+              run: |
+                  if ! git merge-base --is-ancestor "$GITHUB_SHA" "refs/remotes/origin/$PRODUCTION_BRANCH"; then
+                      echo "::error::The release commit must be on the production branch."
+                      exit 1
+                  fi
 
             - name: Setup hosts
               run: sudo echo "${{ secrets.DESTINATION_HOSTNAME }}  ${{ secrets.DEP_HOST_ALIAS }}" | sudo tee -a /etc/hosts
@@ -25,6 +39,7 @@ jobs:
                   echo "${{ secrets.OPENVPN_CERTIFICATE }}" > .enc_cert
                   base64 -d .enc_cert > .github/workflows/config/openvpn/openvpn.p12
             - name: Connect VPN
+              id: connect-vpn
               run: sudo openvpn --config .github/workflows/config/openvpn/openvpn.conf &
             - name: Check Connect VPN
               run: ping -c 2 ${{ secrets.DESTINATION_HOSTNAME }}
@@ -36,12 +51,14 @@ jobs:
                   extensions: mbstring, xml, ctype, iconv, intl, pdo_sqlite, mysql
             - name: Get composer cache directory
               id: composercache
-              run: echo "::set-output name=dir::$(composer config cache-files-dir)"
+              run: |
+                  cache_dir=$(composer config cache-files-dir)
+                  echo "dir=$cache_dir" >> "$GITHUB_OUTPUT"
             - name: Cache composer dependencies
-              uses: actions/cache@v2
+              uses: actions/cache@v4
               with:
                   path: ${{ steps.composercache.outputs.dir }}
-                  key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+                  key: ${{ runner.os }}-composer-${{ hashFiles('composer-ci.lock', 'composer.lock') }}
                   restore-keys: ${{ runner.os }}-composer-
 
             - name: Composer Install
@@ -57,10 +74,10 @@ jobs:
               uses: deployphp/action@v1
               with:
                   private-key: ${{ secrets.DESTINATION_HOST_PRIVATE_KEY }}
-                  dep: deploy prod
+                  dep: deploy prod --revision=${{ github.sha }}
                   known-hosts: ${{ secrets.KNOWN_HOSTS }}
                   ssh-config: ${{ secrets.SSH_CONFIG_FILE }}
 
             - name: kill vpn
-              if: always()
+              if: always() && steps.connect-vpn.outcome == 'success'
               run: sudo killall openvpn
