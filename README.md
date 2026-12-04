@@ -69,7 +69,7 @@ Before switching CI, publish the prepared catalog and the archive at the exact
 URL in composer-ci.lock, verify the checksum, and set the repository Actions
 secret SATIS_READ_TOKEN to the registry's read credential. Local Composer
 installs use HTTP Basic with username token for that host.
-If you want to use the same composer for CI and your project uncomment `.github/workflows/production-deploy.yml:46` and comment `.github/workflows/production-deploy.yml:47`
+To use the application lockfile for deployment, remove `COMPOSER=composer-ci.json` from the **Composer Install** step in `.github/workflows/production-deploy.yml`.
 
 ### OpenVPN
 

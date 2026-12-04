@@ -64,7 +64,6 @@
                 "shasum": "8a01596448782a90e3abad17c3410665410da033"
             },
             "type": "library",
-            "notification-url": "https://skywire.repo.repman.io/downloads",
             "description": "A collection of deployer recipes",
             "support": {
                 "source": "https://github.com/Skywire/deployer-recipes/tree/1.5.4",
