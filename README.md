@@ -60,8 +60,16 @@ Host mage.hostname
 ```
 
 ### CI Specific Composer
-This package provides a CI specific composer.json and composer.lock, composer-ci.json and composer-ci.lock should be copied to your project root.
-If you want to use the same composer for CI and your project uncomment `.github/workflows/production-deploy.yml:46` and comment `.github/workflows/production-deploy.yml:47`
+Copy composer-ci.json and composer-ci.lock to the project root if you use the CI-specific dependencies.
+The locked Skywire Deployer recipe is served by the shared Satis registry at
+https://skywire-magento-ci-composer.skywire-s-account.workers.dev. The catalog also contains the tagged Magento test workflow
+and its Skywire dependencies in the [package manifest](tools/satis/versions.json).
+
+Before switching CI, publish the prepared catalog and the archive at the exact
+URL in composer-ci.lock, verify the checksum, and set the repository Actions
+secret SATIS_READ_TOKEN to the registry's read credential. Local Composer
+installs use HTTP Basic with username token for that host.
+To use the application lockfile for deployment, remove `COMPOSER=composer-ci.json` from the **Composer Install** step in `.github/workflows/production-deploy.yml`.
 
 ### OpenVPN
 

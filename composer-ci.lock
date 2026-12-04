@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bce96db89668661b0098650ec3ad6114",
+    "content-hash": "b1a203081c95793d61aa411ac867011a",
     "packages": [
         {
             "name": "deployer/deployer",
@@ -59,18 +59,11 @@
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Skywire/deployer-recipes/zipball/21ac4d2510a2dc434bbc447fc4f613c7ee20ab61",
+                "url": "https://skywire-magento-ci-composer.skywire-s-account.workers.dev/dist/7e5c3ecfb34f482590f5bfeccbf81b16/skywire/deployer-recipes/skywire-deployer-recipes-1.5.4-c78439.zip",
                 "reference": "21ac4d2510a2dc434bbc447fc4f613c7ee20ab61",
-                "shasum": "",
-                "mirrors": [
-                    {
-                        "url": "https://skywire.repo.repman.io/dists/%package%/%version%/%reference%.%type%",
-                        "preferred": true
-                    }
-                ]
+                "shasum": "8a01596448782a90e3abad17c3410665410da033"
             },
             "type": "library",
-            "notification-url": "https://skywire.repo.repman.io/downloads",
             "description": "A collection of deployer recipes",
             "support": {
                 "source": "https://github.com/Skywire/deployer-recipes/tree/1.5.4",

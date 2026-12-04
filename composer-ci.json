@@ -13,9 +13,10 @@
     "skywire/deployer-recipes": "^1.5"
   },
   "repositories": {
-    "skywire.repo.repman.io": {
+    "skywire-satis": {
       "type": "composer",
-      "url": "https://skywire.repo.repman.io"
+      "url": "https://skywire-magento-ci-composer.skywire-s-account.workers.dev",
+      "only": ["skywire/deployer-recipes"]
     }
   },
   "config": {
