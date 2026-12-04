@@ -22,7 +22,7 @@ These should be used on all projects
 These are optional or experimental workflows and should be added only as required
 
 * uat - Deploy to UAT via capistrano and run cypress test suite
-* production-deploy - Deploy to production via capistrano
+* production-deploy - Deploy to production via Deployer
 
 ## Customisation
 
@@ -42,6 +42,10 @@ These are optional or experimental workflows and should be added only as require
 - Update github configuration as required to not allow merging without this passing
 
 ### Deployment
+
+In an application repository, publishing a stable GitHub release deploys its tagged commit to production.
+The commit must be in the history of `main`. If the application uses a different production branch,
+set the repository Actions variable `PRODUCTION_BRANCH` to its name.
 
 Configure the following secrets
 
